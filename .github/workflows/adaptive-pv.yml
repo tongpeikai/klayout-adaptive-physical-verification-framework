@@ -1,0 +1,14 @@
+name: adaptive-pv
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install pytest klayout
+      - run: python -m pip install -e adaptive_pv
+      - run: python -m pytest -q adaptive_pv/tests
+      - run: adaptive-pv adaptive_pv/testdata.gds --layer 0 --spacing 30 --report adaptive_pv/ci-cli.json
+      - run: python adaptive_pv/benchmark.py --layout adaptive_pv/testdata.gds --layer 0 --spacing 30 --repeats 5 --output adaptive_pv/ci-results.json

@@ -1,0 +1,46 @@
+{
+  "command": "adaptive_pv/benchmark.py --layout adaptive_pv/testdata.gds --layer 0 --spacing 30 --repeats 5 --output adaptive_pv/final-results.json",
+  "layout": "adaptive_pv/testdata.gds",
+  "read_s": 0.0003797999816015363,
+  "cells": 1,
+  "baseline": {
+    "p50_s": 4.009995609521866e-05,
+    "p95_s": 4.9600028432905674e-05,
+    "samples_s": [
+      3.9800070226192474e-05,
+      0.00017419992946088314,
+      4.9600028432905674e-05,
+      4.009995609521866e-05,
+      3.300001844763756e-05
+    ],
+    "peak_rss_kb": 56720
+  },
+  "optimized": {
+    "p50_s": 3.00002284348011e-07,
+    "p95_s": 6.00004568696022e-07,
+    "samples_s": [
+      1.00000761449337e-06,
+      6.00004568696022e-07,
+      3.00002284348011e-07,
+      3.00002284348011e-07,
+      3.00002284348011e-07
+    ],
+    "peak_rss_kb": 56720
+  },
+  "incremental": {
+    "p50_s": 7.059995550662279e-05,
+    "p95_s": 8.699996396899223e-05,
+    "samples_s": [
+      8.699996396899223e-05,
+      7.059995550662279e-05,
+      6.500002928078175e-05,
+      6.97999494150281e-05,
+      0.00017809995915740728
+    ],
+    "peak_rss_kb": 56720
+  },
+  "cache_hit_rate": 0.8571428571428571,
+  "checked_region_fraction": 0.6363636363636364,
+  "deduplicated": 0,
+  "result_sets_equal": true
+}
