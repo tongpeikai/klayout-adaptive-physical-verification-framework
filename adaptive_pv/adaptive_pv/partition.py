@@ -21,3 +21,11 @@ class AdaptivePartitioner:
                 ya=y0+(y1-y0)*r//rows; yb=y0+(y1-y0)*(r+1)//rows
                 tiles.append(Tile(len(tiles),xa,ya,xb,yb,self.halo))
         return tiles
+    def validate(self, bbox, tiles):
+        x0,y0,x1,y1=bbox
+        if not tiles: return False
+        cores=sorted((t.x0,t.y0,t.x1,t.y1) for t in tiles)
+        return cores[0][0]==x0 and cores[0][1]==y0 and max(t[2] for t in cores)==x1 and max(t[3] for t in cores)==y1 and all(t.x0<t.x1 and t.y0<t.y1 for t in tiles)
+    def owner(self, x, y, tiles):
+        matches=[t for t in tiles if t.x0 <= x < t.x1 and t.y0 <= y < t.y1]
+        return min(matches,key=lambda t:t.index).index if matches else None

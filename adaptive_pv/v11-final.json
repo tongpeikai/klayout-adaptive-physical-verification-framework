@@ -1,0 +1,92 @@
+{
+  "command": "adaptive_pv/benchmark.py --layout adaptive_pv/testdata.gds --layer 0 --spacing 30 --repeats 5 --output adaptive_pv/v11-final.json",
+  "layout": "adaptive_pv/testdata.gds",
+  "read_s": 0.0003032999811694026,
+  "cells": 1,
+  "baseline": {
+    "p50_s": 6.260001100599766e-05,
+    "p95_s": 0.00022221999242901802,
+    "samples_s": [
+      5.679996684193611e-05,
+      0.00025729998014867306,
+      8.190004155039787e-05,
+      6.260001100599766e-05,
+      5.380006041377783e-05
+    ],
+    "peak_rss_kb": 60100,
+    "details": [
+      {},
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  "optimized": {
+    "p50_s": 2.00001522898674e-06,
+    "p95_s": 6.860052235424519e-06,
+    "samples_s": [
+      7.70005863159895e-06,
+      3.500026650726795e-06,
+      2.00001522898674e-06,
+      1.400010660290718e-06,
+      1.400010660290718e-06
+    ],
+    "peak_rss_kb": 60108,
+    "details": [
+      {},
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  "incremental": {
+    "p50_s": 0.00015400000847876072,
+    "p95_s": 0.00016025996301323177,
+    "samples_s": [
+      0.00014410004951059818,
+      0.0001577000366523862,
+      0.00016089994460344315,
+      0.0001495999749749899,
+      0.00015400000847876072
+    ],
+    "peak_rss_kb": 60112,
+    "details": [
+      {
+        "incremental_execution_s": 0.00014240003656595945,
+        "correctness_check_s": 4.1599967516958714e-05,
+        "fallback_s": 0.0,
+        "fallbacks": 0
+      },
+      {
+        "incremental_execution_s": 0.00015570002142339945,
+        "correctness_check_s": 4.229997284710407e-05,
+        "fallback_s": 0.0,
+        "fallbacks": 0
+      },
+      {
+        "incremental_execution_s": 0.00015919993165880442,
+        "correctness_check_s": 4.20999713242054e-05,
+        "fallback_s": 0.0,
+        "fallbacks": 0
+      },
+      {
+        "incremental_execution_s": 0.00014819996431469917,
+        "correctness_check_s": 4.689989145845175e-05,
+        "fallback_s": 0.0,
+        "fallbacks": 0
+      },
+      {
+        "incremental_execution_s": 0.00015300000086426735,
+        "correctness_check_s": 4.6600005589425564e-05,
+        "fallback_s": 0.0,
+        "fallbacks": 0
+      }
+    ]
+  },
+  "cache_hit_rate": 0.45454545454545453,
+  "checked_region_fraction": 0.6363636363636364,
+  "deduplicated": 0,
+  "result_sets_equal": true
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "klayout-adaptive-pv"
-version = "0.1.0"
+version = "1.1.0"
 description = "Adaptive physical verification extensions for KLayout"
 requires-python = ">=3.9"
 dependencies = ["klayout>=0.30.14"]

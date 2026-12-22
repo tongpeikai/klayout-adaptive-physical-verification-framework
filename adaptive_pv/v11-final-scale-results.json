@@ -1,0 +1,281 @@
+[
+  {
+    "command": "D:\\shixi\\\u534a\u5bfc\u4f53\\klayout-master\\adaptive_pv\\benchmark.py --layout C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\100.gds --repeats 5 --output C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\100.json",
+    "layout": "C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\100.gds",
+    "read_s": 0.004403200000524521,
+    "cells": 1,
+    "baseline": {
+      "p50_s": 0.017393500078469515,
+      "p95_s": 0.0184243799187243,
+      "samples_s": [
+        0.017508700024336576,
+        0.0170769999967888,
+        0.016762000042945147,
+        0.017393500078469515,
+        0.01865329989232123
+      ],
+      "peak_rss_kb": 61708,
+      "details": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "optimized": {
+      "p50_s": 2.700020559132099e-06,
+      "p95_s": 1.4379923231899739e-05,
+      "samples_s": [
+        1.6699894331395626e-05,
+        5.100038833916187e-06,
+        2.700020559132099e-06,
+        1.9000144675374031e-06,
+        2.300017513334751e-06
+      ],
+      "peak_rss_kb": 63132,
+      "details": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "incremental": {
+      "p50_s": 0.029424300068058074,
+      "p95_s": 0.03075335999019444,
+      "samples_s": [
+        0.02724700001999736,
+        0.029424300068058074,
+        0.030296799959614873,
+        0.03086749999783933,
+        0.028403399977833033
+      ],
+      "peak_rss_kb": 63184,
+      "details": [
+        {
+          "incremental_execution_s": 0.027211499982513487,
+          "correctness_check_s": 0.01722329994663596,
+          "fallback_s": 1.9000144675374031e-06,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.029346299939788878,
+          "correctness_check_s": 0.01564300002064556,
+          "fallback_s": 3.899913281202316e-06,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.030263000051490963,
+          "correctness_check_s": 0.01721169997472316,
+          "fallback_s": 2.09989957511425e-06,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.030819899984635413,
+          "correctness_check_s": 0.018034499953500926,
+          "fallback_s": 3.00002284348011e-06,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.02837590000126511,
+          "correctness_check_s": 0.015625400003045797,
+          "fallback_s": 1.200009137392044e-06,
+          "fallbacks": 1
+        }
+      ]
+    },
+    "cache_hit_rate": 0.037037037037037035,
+    "checked_region_fraction": 0.6578947368421053,
+    "deduplicated": 0,
+    "result_sets_equal": true,
+    "objects": 100
+  },
+  {
+    "command": "D:\\shixi\\\u534a\u5bfc\u4f53\\klayout-master\\adaptive_pv\\benchmark.py --layout C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\1000.gds --repeats 5 --output C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\1000.json",
+    "layout": "C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\1000.gds",
+    "read_s": 0.01898990001063794,
+    "cells": 1,
+    "baseline": {
+      "p50_s": 0.21111870009917766,
+      "p95_s": 0.22455245999153703,
+      "samples_s": [
+        0.22775069996714592,
+        0.2117595000891015,
+        0.21111870009917766,
+        0.20412700006272644,
+        0.20846530003473163
+      ],
+      "peak_rss_kb": 73472,
+      "details": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "optimized": {
+      "p50_s": 2.4600070901215076e-05,
+      "p95_s": 5.826002452522516e-05,
+      "samples_s": [
+        6.370001938194036e-05,
+        1.6900012269616127e-05,
+        1.4199991710484028e-05,
+        3.650004509836435e-05,
+        2.4600070901215076e-05
+      ],
+      "peak_rss_kb": 78500,
+      "details": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "incremental": {
+      "p50_s": 0.35073950001969934,
+      "p95_s": 0.3614906000206247,
+      "samples_s": [
+        0.36190040002111346,
+        0.35073950001969934,
+        0.33561299997381866,
+        0.3427637000568211,
+        0.35985140001866966
+      ],
+      "peak_rss_kb": 76864,
+      "details": [
+        {
+          "incremental_execution_s": 0.36059049994219095,
+          "correctness_check_s": 0.21713799994904548,
+          "fallback_s": 6.350001785904169e-05,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.34950320003554225,
+          "correctness_check_s": 0.2126754999626428,
+          "fallback_s": 6.65000407025218e-05,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.3347531999461353,
+          "correctness_check_s": 0.21313769998960197,
+          "fallback_s": 3.470003139227629e-05,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.341589399962686,
+          "correctness_check_s": 0.2096540000056848,
+          "fallback_s": 5.180004518479109e-05,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 0.3587184000061825,
+          "correctness_check_s": 0.223621700075455,
+          "fallback_s": 3.570003900676966e-05,
+          "fallbacks": 1
+        }
+      ]
+    },
+    "cache_hit_rate": 0.037037037037037035,
+    "checked_region_fraction": 0.5490196078431373,
+    "deduplicated": 0,
+    "result_sets_equal": true,
+    "objects": 1000
+  },
+  {
+    "command": "D:\\shixi\\\u534a\u5bfc\u4f53\\klayout-master\\adaptive_pv\\benchmark.py --layout C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\10000.gds --repeats 5 --output C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\10000.json",
+    "layout": "C:\\Users\\admin\\AppData\\Local\\Temp\\tmpe3oo4g4e\\10000.gds",
+    "read_s": 0.005335099995136261,
+    "cells": 1,
+    "baseline": {
+      "p50_s": 2.2838556999340653,
+      "p95_s": 2.397577999997884,
+      "samples_s": [
+        2.2838556999340653,
+        2.336093199905008,
+        2.2448184000095353,
+        2.412949200021103,
+        2.233354000025429
+      ],
+      "peak_rss_kb": 185284,
+      "details": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "optimized": {
+      "p50_s": 0.00023280002642422915,
+      "p95_s": 0.00038052001036703587,
+      "samples_s": [
+        0.0004000000189989805,
+        0.00030259997583925724,
+        0.00022709998302161694,
+        0.00022449996322393417,
+        0.00023280002642422915
+      ],
+      "peak_rss_kb": 217080,
+      "details": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "incremental": {
+      "p50_s": 3.6846902000252157,
+      "p95_s": 3.7708471999736504,
+      "samples_s": [
+        3.751928399899043,
+        3.6846902000252157,
+        3.678201499977149,
+        3.775576899992302,
+        3.67407299997285
+      ],
+      "peak_rss_kb": 212288,
+      "details": [
+        {
+          "incremental_execution_s": 3.737506299978122,
+          "correctness_check_s": 2.3862272000405937,
+          "fallback_s": 0.0008147000335156918,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 3.672393299988471,
+          "correctness_check_s": 2.3047566000605,
+          "fallback_s": 0.0007887999527156353,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 3.663399799959734,
+          "correctness_check_s": 2.3380074000451714,
+          "fallback_s": 0.0014447999419644475,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 3.7621276000281796,
+          "correctness_check_s": 2.3200847000116482,
+          "fallback_s": 0.0006394999800249934,
+          "fallbacks": 1
+        },
+        {
+          "incremental_execution_s": 3.66106990003027,
+          "correctness_check_s": 2.2221771999029443,
+          "fallback_s": 0.0006275000050663948,
+          "fallbacks": 1
+        }
+      ]
+    },
+    "cache_hit_rate": 0.037037037037037035,
+    "checked_region_fraction": 0.5150602409638554,
+    "deduplicated": 0,
+    "result_sets_equal": true,
+    "objects": 10000
+  }
+]

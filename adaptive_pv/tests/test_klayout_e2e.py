@@ -18,6 +18,9 @@ def test_native_overlap_rule():
     l=db.Layout(); c=l.create_cell('TOP'); li=l.layer(1,0)
     c.shapes(li).insert(db.Box(0,0,100,100)); c.shapes(li).insert(db.Box(50,0,150,100))
     assert len(Verifier(overlap=True).verify(l,li)) >= 1
+def test_single_polygon_is_not_reported_as_overlap():
+    l=db.Layout(); c=l.create_cell('TOP'); li=l.layer(1,0); c.shapes(li).insert(db.Box(0,0,100,100))
+    assert Verifier(overlap=True).verify(l,li)==[]
 
 def test_hierarchical_instance_transform_reaches_verifier():
     l=db.Layout(); child=l.create_cell('CHILD'); top=l.create_cell('TOP'); li=l.layer(1,0)

@@ -6,6 +6,35 @@ class Change:
     bbox: tuple
     cell: Optional[str] = None
 
+@dataclass(frozen=True)
+class LayoutEdit:
+    operation: str
+    bbox: tuple
+    cell: str = 'TOP'
+    new_bbox: Optional[tuple] = None
+
+def apply_edits(layout, layer, edits):
+    """Apply supported box edits and return conservative changed regions."""
+    import klayout.db as db
+    changes=[]
+    for edit in edits:
+        cell=layout.cell(edit.cell)
+        if cell is None: raise ValueError('unknown cell: '+edit.cell)
+        shapes=cell.shapes(layer)
+        if edit.operation in ('delete','move'):
+            target=db.Box(*edit.bbox); removed=[]
+            for shape in shapes.each():
+                if shape.is_box() and shape.box == target: removed.append(shape)
+            for shape in removed: shapes.erase(shape)
+        if edit.operation in ('add','move'):
+            box=edit.bbox if edit.operation=='add' else edit.new_bbox
+            if box is None: raise ValueError('move requires new_bbox')
+            shapes.insert(db.Box(*box))
+        if edit.operation not in ('add','delete','move'): raise ValueError('unsupported edit: '+edit.operation)
+        boxes=[edit.bbox] + ([edit.new_bbox] if edit.new_bbox else [])
+        changes.append(Change((min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)),edit.cell))
+    return changes
+
 class IncrementalVerifier:
     """Conservative affected-region policy.
 
