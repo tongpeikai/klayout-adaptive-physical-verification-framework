@@ -22,7 +22,7 @@ Hierarchical layouts need targeted checks without unnecessary flattening, uncont
 
 `Layout input -> recursive hierarchy reader -> analyzer -> partition/cache/scheduler -> native Region rules -> localization/deduplication -> metrics`
 
-The implementation uses real KLayout `Layout`, `Cell`, recursive shape iterators, `Shapes`, and `Region` APIs. The source code is in [`adaptive_pv/`](adaptive_pv/), with architecture details in [`adaptive_pv/docs/ARCHITECTURE.md`](adaptive_pv/docs/ARCHITECTURE.md).
+The implementation uses real KLayout `Layout`, `Cell`, recursive shape iterators, `Shapes`, and `Region` APIs. The source code is in [`adaptive_pv/`](adaptive_pv/), with architecture details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 `VerificationEngine` is the single execution path for full, partitioned, cached, and incremental modes. It builds hierarchy dependencies, invalidates cache generations after edits, and falls back to native full verification when differential equality cannot be proven.
 
@@ -30,9 +30,8 @@ The implementation uses real KLayout `Layout`, `Cell`, recursive shape iterators
 
 The current v1.1.0 scale experiment uses deterministic synthetic layouts, five post-warm-up samples, and identical rule/result semantics. The release test suite passes 69/69 tests, and the largest measured checked-region reduction is 48.5% (10,000 objects).
 
-| Mode | P50 | P95 | Peak RSS | Checked-region fraction |
-|---|---:|---:|---:|---:|
 | Objects | Full P50/P95 | Incremental P50/P95 | Incremental RSS | Checked-region fraction |
+|---|---:|---:|---:|---:|
 | 100 | 17.39/18.42 ms | 29.42/30.75 ms | 63,184 KB | 0.658 |
 | 1,000 | 211.12/224.55 ms | 350.74/361.49 ms | 78,500 KB | 0.549 |
 | 10,000 | 2.284/2.398 s | 3.685/3.771 s | 217,080 KB | 0.515 |
@@ -52,6 +51,14 @@ python adaptive_pv/experiments.py --objects 100,1000,10000 --repeats 5 --output 
 The GitHub Actions workflow runs the same installation, test, CLI, and benchmark smoke checks. GDSII and OASIS input are delegated to KLayout readers.
 
 The current v1.1.0 scale experiment uses deterministic 100, 1,000, and 10,000-object layouts with five post-warm-up samples; raw output is retained in `adaptive_pv/v11-final-scale-results.json`. The older 50,000-object result is historical v1.0/v1.1-development data and is not a current-version claim. Incremental execution and its independent full-result correctness check are reported separately in JSON.
+
+## Repository Structure
+
+`src/`, `scripts/`, `samples/`, `testdata/`, `etc/`, and the root build files are the unmodified upstream KLayout source and build tree. `adaptive_pv/` contains the independent Python extension, its tests, reports, and CLI. `docs/` contains project documentation and `.github/workflows/adaptive-pv.yml` contains the extension CI path.
+
+## Upstream Attribution
+
+KLayout is developed and maintained by Matthias Koefferlein and contributors. This repository retains the upstream KLayout source, license, copyright, version metadata, and build configuration. The seven contributions described above are original extension code under `adaptive_pv/`; unchanged upstream C++ code is not claimed as original work.
 
 ## Limitations
 

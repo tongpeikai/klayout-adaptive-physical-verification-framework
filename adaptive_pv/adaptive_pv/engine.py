@@ -4,6 +4,7 @@ from .cache import GeometryCache
 from .dependency import HierarchyDependencies
 from .incremental import IncrementalVerifier
 from .partition import AdaptivePartitioner
+from .spatial import DensityPartitioner, IndexedObject, Rect
 from .scheduler import ResourceScheduler
 from .metrics import Metrics
 from .violations import deduplicate
@@ -22,7 +23,16 @@ class VerificationEngine:
         self.dependencies=HierarchyDependencies.from_layout(layout)
         stats=HierarchicalAnalyzer().analyze(layout); top=layout.top_cell(); b=top.bbox()
         count=sum(s['shapes']+s['instances'] for s in stats.values())
-        self.tiles=AdaptivePartitioner(self.max_tiles,self.target_objects,self.halo).partition((b.left,b.bottom,b.right,b.top),count)
+        # Build the production partition plan from real recursive KLayout shape
+        # bboxes.  The legacy grid partitioner remains available for compatibility.
+        objects=[]
+        iterator=layout.top_cell().begin_shapes_rec(self.layer); index=0
+        while not iterator.at_end():
+            sb=iterator.shape().bbox(); objects.append(IndexedObject(str(index),Rect(sb.left,sb.bottom,sb.right,sb.top),self.layer)); index+=1; iterator.next()
+        density=DensityPartitioner(target_load=max(1,self.target_objects),min_size=1,max_depth=8,halo=self.halo)
+        planned=density.partition(Rect(b.left,b.bottom,b.right,b.top),objects)
+        self.tiles=[type('TilePlan',(),{'index':i,'x0':core.x0,'y0':core.y0,'x1':core.x1,'y1':core.y1,'halo':self.halo,'expanded':(expanded.x0,expanded.y0,expanded.x1,expanded.y1)})() for i,core,expanded in planned]
+        if not self.tiles: self.tiles=AdaptivePartitioner(self.max_tiles,self.target_objects,self.halo).partition((b.left,b.bottom,b.right,b.top),count)
         return stats
     def full(self, layout):
         with self.metrics.time('geometry_check_full'): self.last_results=self.verifier.verify(layout,self.layer)

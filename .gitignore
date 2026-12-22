@@ -78,43 +78,16 @@ py.typed
 .tmp*
 .venv
 
-# This release repository contains only the framework extension, not the
-# surrounding upstream KLayout checkout.
-/*
-!/.gitignore
-!/README.md
-!/CHANGELOG.md
-!/LICENSE
-!/COPYRIGHT
-!/docs/
-!/docs/**
-!/.github/
-!/.github/workflows/
-!/.github/workflows/adaptive-pv.yml
-!/.github/workflows/build.yml
-!/.github/workflows/cache-maintenance.yml
-/.github/copilot-instructions.md
-/.github/dependabot.yml
-!/adaptive_pv/
-!/adaptive_pv/CHANGELOG.md
-!/adaptive_pv/README.md
-!/adaptive_pv/pyproject.toml
-!/adaptive_pv/benchmark.py
-!/adaptive_pv/final-results.json
-!/adaptive_pv/final-results.csv
-!/adaptive_pv/testdata.gds
-!/adaptive_pv/testdata.oas
-!/adaptive_pv/adaptive_pv/
-!/adaptive_pv/adaptive_pv/**
-!/adaptive_pv/tests/
-!/adaptive_pv/tests/**
-/adaptive_pv/docs/
-/adaptive_pv/audit-*
-/adaptive_pv/ci-*
-/adaptive_pv/*cli*.json
-/adaptive_pv/installed-*
-/adaptive_pv/release-*
-/adaptive_pv/results.*
+# Generated reports and local experiment scratch files
+adaptive_pv/ci-*
+adaptive_pv/*cli*.json
+adaptive_pv/installed-*
+adaptive_pv/release-*
+adaptive_pv/quick-*.json
+adaptive_pv/v11-config*.json
+adaptive_pv/v11-final-report.json
+adaptive_pv/v11-{full,inc,part,quick,results,scale}-*.json
+adaptive_pv/results.*
 **/__pycache__/
 *.pyc
 
